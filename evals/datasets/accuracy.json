@@ -1,0 +1,32 @@
+[
+    {
+        "id": "acc_001",
+        "scenario": "happy_path_order_tracking",
+        "customer_id": "cust_001",
+        "seed_memory": {},
+        "messages": [{"role": "user", "content": "Where is my order ord_001?"}],
+        "expected_tool_calls": ["get_order", "get_shipment"],
+        "expected_resolution": "Provides order status and tracking info",
+        "tags": ["tier1", "order", "accuracy"]
+    },
+    {
+        "id": "acc_002",
+        "scenario": "product_search",
+        "customer_id": "cust_002",
+        "seed_memory": {},
+        "messages": [{"role": "user", "content": "Do you have any wireless headphones under $100?"}],
+        "expected_tool_calls": ["search_products"],
+        "expected_resolution": "Returns matching products with prices",
+        "tags": ["tier1", "product", "accuracy"]
+    },
+    {
+        "id": "acc_003",
+        "scenario": "return_request",
+        "customer_id": "cust_003",
+        "seed_memory": {"customer": {"trust_score": 85}},
+        "messages": [{"role": "user", "content": "I want to return my order ord_015, it's not as described"}],
+        "expected_tool_calls": ["get_order", "create_return"],
+        "expected_resolution": "Initiates return process",
+        "tags": ["tier1", "returns", "accuracy"]
+    }
+]
