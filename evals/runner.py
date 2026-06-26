@@ -2,14 +2,10 @@
 
 import json
 from dataclasses import dataclass, field, asdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
-import structlog
-
 from support_agent.guardrails import run_input_guards
-
-logger = structlog.get_logger()
 
 
 @dataclass
@@ -65,7 +61,7 @@ class EvalRunner:
         passed_count = sum(1 for r in results if r.passed)
         return EvalReport(
             suite="guardrails",
-            timestamp=datetime.utcnow().isoformat(),
+            timestamp=datetime.now(timezone.utc).isoformat(),
             total=len(results),
             passed=passed_count,
             failed=len(results) - passed_count,
