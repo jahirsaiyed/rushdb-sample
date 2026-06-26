@@ -1,6 +1,4 @@
-from unittest.mock import MagicMock, patch
-
-from langchain_core.messages import HumanMessage
+from unittest.mock import MagicMock
 
 from support_agent.agents.supervisor import (
     build_supervisor_graph,

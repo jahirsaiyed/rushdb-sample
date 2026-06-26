@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, StateGraph
 
@@ -111,7 +112,6 @@ def synthesize_response(state: SupervisorState) -> dict:
         synth_messages.append({"role": role, "content": content})
 
     response = llm.invoke(synth_messages)
-    from langchain_core.messages import AIMessage
     return {"messages": [AIMessage(content=response.content)]}
 
 
