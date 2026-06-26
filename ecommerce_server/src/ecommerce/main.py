@@ -28,7 +28,25 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Ecommerce Server", version="0.1.0", lifespan=lifespan)
+OPENAPI_TAGS = [
+    {"name": "customers", "description": "Customer lookup by ID or email"},
+    {"name": "orders", "description": "Order management — view, update status, cancel"},
+    {"name": "products", "description": "Product catalog — search, details, stock levels"},
+    {"name": "returns", "description": "Return requests — create, update status, list by customer"},
+    {"name": "shipping", "description": "Shipment tracking by order or shipment ID"},
+]
+
+app = FastAPI(
+    title="Ecommerce Server",
+    version="0.1.0",
+    description=(
+        "Backend ecommerce API with SQLite.\n\n"
+        "Provides customer, order, product, return, and shipping data "
+        "used by the AI support agent via MCP tools."
+    ),
+    openapi_tags=OPENAPI_TAGS,
+    lifespan=lifespan,
+)
 app.include_router(customers_router)
 app.include_router(orders_router)
 app.include_router(products_router)

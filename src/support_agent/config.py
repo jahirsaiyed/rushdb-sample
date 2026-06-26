@@ -4,9 +4,9 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    openai_api_key: str
+    openai_api_key: str = ""
     rushdb_url: str = "https://api.rushdb.com"
-    rushdb_api_token: str
+    rushdb_api_token: str = ""
     redis_url: str = "redis://localhost:6379"
     jwt_secret: str = "change-me-in-production"
     log_level: str = "info"
