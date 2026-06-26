@@ -71,13 +71,15 @@ def route_to_agent(state: SupervisorState) -> str:
 
 
 def order_agent_node(state: SupervisorState) -> dict:
-    """Placeholder — replaced when sub-agents are built in Task 8."""
-    return {"routed_to": "order_agent", "resolution": {"action": "stub", "message": "Order agent placeholder"}}
+    """Delegate to the order sub-agent."""
+    from support_agent.agents.order_agent import run_order_agent
+    return run_order_agent(state)
 
 
 def returns_agent_node(state: SupervisorState) -> dict:
-    """Placeholder — replaced when sub-agents are built in Task 8."""
-    return {"routed_to": "returns_agent", "resolution": {"action": "stub", "message": "Returns agent placeholder"}}
+    """Delegate to the returns sub-agent."""
+    from support_agent.agents.returns_agent import run_returns_agent
+    return run_returns_agent(state)
 
 
 def product_agent_node(state: SupervisorState) -> dict:
