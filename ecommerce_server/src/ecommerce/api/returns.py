@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from ecommerce.db import get_db
 from ecommerce.models import Return, Order
-from ecommerce.api.schemas import ReturnOut, CreateReturnRequest
+from ecommerce.api.schemas import ReturnOut, CreateReturnRequest, UpdateReturnStatusRequest
 
 router = APIRouter(prefix="/api/returns", tags=["returns"])
 
@@ -34,12 +34,12 @@ def create_return(body: CreateReturnRequest, db: Session = Depends(get_db)):
 
 
 @router.put("/{return_id}/status")
-def update_return_status(return_id: str, status: str, refund_amount: float | None = None, db: Session = Depends(get_db)):
+def update_return_status(return_id: str, body: UpdateReturnStatusRequest, db: Session = Depends(get_db)):
     ret = db.query(Return).filter(Return.id == return_id).first()
     if not ret:
         raise HTTPException(404, "Return not found")
-    ret.status = status
-    if refund_amount is not None:
-        ret.refund_amount = refund_amount
+    ret.status = body.status
+    if body.refund_amount is not None:
+        ret.refund_amount = body.refund_amount
     db.commit()
-    return {"ok": True, "return_id": return_id, "status": status}
+    return {"ok": True, "return_id": return_id, "status": body.status}

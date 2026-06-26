@@ -96,3 +96,13 @@ def test_create_return(client):
     r = client.post("/api/returns/", json={"order_id": "ord_005", "reason": "defective"})
     assert r.status_code == 200
     assert r.json()["status"] == "requested"
+
+
+def test_cancel_order_delivered_guard(client):
+    # Get an order and set its status to delivered
+    r = client.put("/api/orders/ord_001/status", json={"status": "delivered"})
+    assert r.status_code == 200
+    # Try to cancel the delivered order - should fail with 400
+    r = client.post("/api/orders/ord_001/cancel")
+    assert r.status_code == 400
+    assert "Cannot cancel order" in r.json()["detail"]

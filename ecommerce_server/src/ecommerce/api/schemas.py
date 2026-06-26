@@ -84,6 +84,11 @@ class CreateReturnRequest(BaseModel):
     reason: str
 
 
+class UpdateReturnStatusRequest(BaseModel):
+    status: str
+    refund_amount: float | None = None
+
+
 class UpdateOrderStatusRequest(BaseModel):
     status: str
     reason: str | None = None
