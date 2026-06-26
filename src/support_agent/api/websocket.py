@@ -8,7 +8,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from langchain_core.messages import HumanMessage
 import jwt
 
-from support_agent.config import settings
+from support_agent.config import get_settings
 
 router = APIRouter()
 
@@ -17,7 +17,7 @@ _ws_sessions: dict[str, dict] = {}
 
 def _verify_ws_token(token: str) -> dict | None:
     try:
-        return jwt.decode(token, settings.jwt_secret, algorithms=["HS256"])
+        return jwt.decode(token, get_settings().jwt_secret, algorithms=["HS256"])
     except jwt.InvalidTokenError:
         return None
 
@@ -40,7 +40,11 @@ async def websocket_chat(websocket: WebSocket, conv_id: str, token: str = ""):
     try:
         while True:
             data = await websocket.receive_text()
-            msg = json.loads(data)
+            try:
+                msg = json.loads(data)
+            except json.JSONDecodeError:
+                await websocket.send_json({"type": "error", "message": "Invalid JSON"})
+                continue
 
             if msg.get("type") != "message":
                 continue

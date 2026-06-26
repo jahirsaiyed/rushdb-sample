@@ -10,7 +10,7 @@ from langgraph.prebuilt import create_react_agent
 
 from support_agent.agents.memory_agent import memory_read, memory_write
 from support_agent.agents.state import SupervisorState
-from support_agent.config import settings
+from support_agent.config import get_settings
 
 _PROMPT_PATH = Path(__file__).parent / "prompts" / "returns.md"
 
@@ -75,7 +75,7 @@ RETURNS_ECOMMERCE_TOOLS = [
 
 
 def _get_llm():
-    return ChatOpenAI(model="gpt-4o", api_key=settings.openai_api_key, temperature=0.1)
+    return ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0.1)
 
 
 def build_returns_agent(mcp_tools: list | None = None):

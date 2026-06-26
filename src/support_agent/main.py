@@ -4,14 +4,14 @@ import structlog
 from fastapi import FastAPI
 
 from support_agent.api.router import api_router
-from support_agent.config import settings
+from support_agent.config import get_settings
 
 structlog.configure(
     processors=[
         structlog.processors.TimeStamper(fmt="iso"),
         structlog.processors.JSONRenderer(),
     ],
-    wrapper_class=structlog.make_filtering_bound_logger(settings.log_level.upper()),
+    wrapper_class=structlog.make_filtering_bound_logger(get_settings().log_level.upper()),
 )
 
 app = FastAPI(

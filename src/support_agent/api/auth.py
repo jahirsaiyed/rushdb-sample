@@ -3,7 +3,7 @@
 from fastapi import Depends, HTTPException, Header
 import jwt
 
-from support_agent.config import settings
+from support_agent.config import get_settings
 
 
 def verify_token(authorization: str = Header(default="")) -> dict:
@@ -13,7 +13,7 @@ def verify_token(authorization: str = Header(default="")) -> dict:
 
     token = authorization.replace("Bearer ", "")
     try:
-        payload = jwt.decode(token, settings.jwt_secret, algorithms=["HS256"])
+        payload = jwt.decode(token, get_settings().jwt_secret, algorithms=["HS256"])
         return payload
     except jwt.ExpiredSignatureError:
         raise HTTPException(401, "Token expired")
@@ -30,4 +30,4 @@ def create_token(customer_id: str, role: str = "customer") -> str:
         "iat": int(time.time()),
         "exp": int(time.time()) + 86400,
     }
-    return jwt.encode(payload, settings.jwt_secret, algorithm="HS256")
+    return jwt.encode(payload, get_settings().jwt_secret, algorithm="HS256")

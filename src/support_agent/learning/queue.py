@@ -6,7 +6,7 @@ from dataclasses import asdict
 
 import structlog
 
-from support_agent.config import settings
+from support_agent.config import get_settings
 from support_agent.learning.event import ConversationEvent
 
 logger = structlog.get_logger()
@@ -24,7 +24,7 @@ class EventQueue:
         if self._redis is None:
             try:
                 import redis
-                self._redis = redis.from_url(settings.redis_url)
+                self._redis = redis.from_url(get_settings().redis_url)
                 self._redis.ping()
             except Exception as e:
                 logger.warning("redis_unavailable_using_memory", error=str(e))

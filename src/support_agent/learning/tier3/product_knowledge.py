@@ -4,7 +4,7 @@ import json
 import structlog
 from langchain_openai import ChatOpenAI
 
-from support_agent.config import settings
+from support_agent.config import get_settings
 from support_agent.learning.event import ConversationEvent
 from support_agent.memory.client import MemoryClient
 
@@ -16,7 +16,7 @@ def run(event: ConversationEvent, memory: MemoryClient) -> None:
         return
 
     full_text = "\n".join(f"{m.role}: {m.content}" for m in event.messages)
-    llm = ChatOpenAI(model="gpt-4o", api_key=settings.openai_api_key, temperature=0)
+    llm = ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0)
 
     response = llm.invoke([
         {"role": "system", "content": 'If this conversation contains a useful product explanation or FAQ-worthy answer, extract it as JSON: {"product": "name", "question": "...", "answer": "..."}. If nothing FAQ-worthy, return {"skip": true}.'},

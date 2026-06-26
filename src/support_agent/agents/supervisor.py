@@ -8,7 +8,7 @@ from langgraph.graph import END, StateGraph
 
 from support_agent.agents.memory_agent import load_memory_context
 from support_agent.agents.state import SupervisorState
-from support_agent.config import settings
+from support_agent.config import get_settings
 
 _PROMPT_PATH = Path(__file__).parent / "prompts" / "supervisor.md"
 _SYSTEM_PROMPT = _PROMPT_PATH.read_text(encoding="utf-8")
@@ -17,7 +17,7 @@ _SYSTEM_PROMPT = _PROMPT_PATH.read_text(encoding="utf-8")
 def _get_llm():
     return ChatOpenAI(
         model="gpt-4o",
-        api_key=settings.openai_api_key,
+        api_key=get_settings().openai_api_key,
         temperature=0.1,
     )
 

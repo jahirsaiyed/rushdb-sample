@@ -4,7 +4,7 @@ import json
 import structlog
 from langchain_openai import ChatOpenAI
 
-from support_agent.config import settings
+from support_agent.config import get_settings
 from support_agent.learning.event import ConversationEvent
 from support_agent.memory.client import MemoryClient
 
@@ -17,7 +17,7 @@ def run(event: ConversationEvent, memory: MemoryClient) -> None:
         return
 
     text = "\n".join(m.content for m in customer_msgs)
-    llm = ChatOpenAI(model="gpt-4o", api_key=settings.openai_api_key, temperature=0)
+    llm = ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0)
 
     response = llm.invoke([
         {"role": "system", "content": 'Analyze this customer\'s communication style. Return JSON with keys: tone (formal/casual/neutral), verbosity (concise/normal/detailed), vocabulary (list of notable words they use for problems). Only return the JSON object.'},

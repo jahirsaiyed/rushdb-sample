@@ -3,7 +3,7 @@
 import structlog
 from rushdb import RushDB
 
-from support_agent.config import settings
+from support_agent.config import get_settings
 
 logger = structlog.get_logger()
 
@@ -13,7 +13,7 @@ _db: RushDB | None = None
 def get_rushdb() -> RushDB:
     global _db
     if _db is None:
-        _db = RushDB(settings.rushdb_api_token, base_url=settings.rushdb_url)
+        _db = RushDB(get_settings().rushdb_api_token, base_url=get_settings().rushdb_url)
     return _db
 
 
