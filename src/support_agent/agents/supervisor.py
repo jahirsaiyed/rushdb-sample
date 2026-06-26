@@ -83,13 +83,15 @@ def returns_agent_node(state: SupervisorState) -> dict:
 
 
 def product_agent_node(state: SupervisorState) -> dict:
-    """Placeholder — replaced when sub-agents are built in Task 9."""
-    return {"routed_to": "product_agent", "resolution": {"action": "stub", "message": "Product agent placeholder"}}
+    """Delegate to the product sub-agent."""
+    from support_agent.agents.product_agent import run_product_agent
+    return run_product_agent(state)
 
 
 def account_agent_node(state: SupervisorState) -> dict:
-    """Placeholder — replaced when sub-agents are built in Task 9."""
-    return {"routed_to": "account_agent", "resolution": {"action": "stub", "message": "Account agent placeholder"}}
+    """Delegate to the account sub-agent."""
+    from support_agent.agents.account_agent import run_account_agent
+    return run_account_agent(state)
 
 
 def synthesize_response(state: SupervisorState) -> dict:
