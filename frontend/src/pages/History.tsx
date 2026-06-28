@@ -31,9 +31,10 @@ function ConversationList() {
     async function load() {
       setLoading(true);
       try {
-        // The backend doesn't have a list-all endpoint, so we show a helpful empty state.
-        // In a real app, you'd have GET /conversations?customer_id={id}
-        setConversations([]);
+        const data = await api.get<ConversationSummary[]>(
+          `/conversations/?customer_id=${encodeURIComponent(customerId!)}`,
+        );
+        setConversations(data);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Failed to load");
       } finally {
@@ -53,7 +54,7 @@ function ConversationList() {
   }
 
   return (
-    <div className="p-xl max-w-3xl mx-auto">
+    <div className="p-xl max-w-[768px] mx-auto">
       <h1 className="font-heading text-2xl font-bold text-navy mb-lg">Conversation History</h1>
 
       {error && <p className="text-sm text-error mb-md">{error}</p>}

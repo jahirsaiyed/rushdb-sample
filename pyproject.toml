@@ -16,6 +16,7 @@ dependencies = [
     "langdetect>=1.0",
     "httpx>=0.28",
     "mcp>=1.9",
+    "supabase>=2.0",
 ]
 
 [project.optional-dependencies]

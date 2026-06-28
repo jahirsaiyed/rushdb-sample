@@ -1,18 +1,16 @@
 """WebSocket handler for real-time chat."""
 
 import json
-from datetime import datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from langchain_core.messages import HumanMessage
 import jwt
 
+from support_agent.api import conversation_store as store
 from support_agent.config import get_settings
 
 router = APIRouter()
-
-_ws_sessions: dict[str, dict] = {}
 
 
 def _verify_ws_token(token: str) -> dict | None:
@@ -31,11 +29,11 @@ async def websocket_chat(websocket: WebSocket, conv_id: str, token: str = ""):
 
     await websocket.accept()
 
-    _ws_sessions[conv_id] = {
-        "customer_id": auth.get("sub", ""),
-        "messages": [],
-        "started_at": datetime.utcnow().isoformat(),
-    }
+    customer_id = auth.get("sub", "")
+
+    # Persist conversation start to Supabase
+    if not store.get_conversation(conv_id):
+        store.create_conversation(conv_id, customer_id, "websocket")
 
     try:
         while True:
@@ -50,7 +48,7 @@ async def websocket_chat(websocket: WebSocket, conv_id: str, token: str = ""):
                 continue
 
             content = msg.get("content", "")
-            _ws_sessions[conv_id]["messages"].append({"role": "user", "content": content})
+            store.append_message(conv_id, "user", content)
 
             # Send typing indicator
             await websocket.send_json({"type": "typing", "agent": "supervisor"})
@@ -60,7 +58,7 @@ async def websocket_chat(websocket: WebSocket, conv_id: str, token: str = ""):
             graph = build_supervisor_graph()
             result = graph.invoke({
                 "messages": [HumanMessage(content=content)],
-                "customer_id": auth.get("sub", ""),
+                "customer_id": customer_id,
                 "memory_context": {},
                 "intent": "",
                 "routed_to": "",
@@ -89,7 +87,7 @@ async def websocket_chat(websocket: WebSocket, conv_id: str, token: str = ""):
                 "metadata": {"agent": routed_to, "intent": result.get("intent", "")},
             })
 
-            _ws_sessions[conv_id]["messages"].append({"role": "assistant", "content": response_text})
+            store.append_message(conv_id, "assistant", response_text)
 
     except WebSocketDisconnect:
-        _ws_sessions.pop(conv_id, None)
+        pass

@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me-in-production"
     log_level: str = "info"
     ecommerce_db_path: str = "ecommerce_server/ecommerce.db"
+    supabase_url: str = ""
+    supabase_key: str = ""
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
