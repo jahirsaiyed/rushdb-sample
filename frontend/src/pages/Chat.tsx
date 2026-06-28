@@ -14,7 +14,7 @@ import { Spinner, Toast } from "../components/ui";
 export default function Chat() {
   const { customerId } = useAuth();
   const { activeConvId, loading, error, startConversation, submitFeedback } = useConversations();
-  const { messages, status, isTyping, typingAgent, sendMessage } = useWebSocket(activeConvId);
+  const { messages, status, isTyping, typingAgent, sendMessage, setMessages } = useWebSocket(activeConvId);
   const [showFeedback, setShowFeedback] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -38,7 +38,10 @@ export default function Chat() {
 
   function handleRetry(messageId: string) {
     const msg = messages.find((m) => m.id === messageId);
-    if (msg) sendMessage(msg.content);
+    if (msg) {
+      setMessages((prev) => prev.filter((m) => m.id !== messageId));
+      sendMessage(msg.content);
+    }
   }
 
   async function handleFeedback(score: number, comment: string) {

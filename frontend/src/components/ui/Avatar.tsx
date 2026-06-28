@@ -6,11 +6,14 @@ interface AvatarProps {
 
 export function Avatar({ name, src, size = 40 }: AvatarProps) {
   const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+    ? name
+        .split(" ")
+        .filter(Boolean)
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2) || "?"
+    : "?";
 
   return (
     <div

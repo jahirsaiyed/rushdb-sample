@@ -39,40 +39,44 @@ export function useWebSocket(convId: string | null) {
     };
 
     ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
+      try {
+        const data = JSON.parse(event.data);
 
-      switch (data.type) {
-        case "typing":
-          setIsTyping(true);
-          setTypingAgent(data.agent ?? null);
-          break;
+        switch (data.type) {
+          case "typing":
+            setIsTyping(true);
+            setTypingAgent(data.agent ?? null);
+            break;
 
-        case "chunk":
-          chunkBuffer.current += (chunkBuffer.current ? " " : "") + data.content;
-          break;
+          case "chunk":
+            chunkBuffer.current += (chunkBuffer.current ? " " : "") + data.content;
+            break;
 
-        case "done": {
-          setIsTyping(false);
-          setTypingAgent(null);
-          const fullContent = chunkBuffer.current;
-          chunkBuffer.current = "";
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: data.message_id,
-              content: fullContent,
-              role: "assistant",
-              agent: data.metadata?.agent,
-              timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-            },
-          ]);
-          break;
+          case "done": {
+            setIsTyping(false);
+            setTypingAgent(null);
+            const fullContent = chunkBuffer.current;
+            chunkBuffer.current = "";
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: data.message_id,
+                content: fullContent,
+                role: "assistant",
+                agent: data.metadata?.agent,
+                timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+              },
+            ]);
+            break;
+          }
+
+          case "error":
+            setIsTyping(false);
+            setTypingAgent(null);
+            break;
         }
-
-        case "error":
-          setIsTyping(false);
-          setTypingAgent(null);
-          break;
+      } catch {
+        // Ignore malformed messages
       }
     };
 
