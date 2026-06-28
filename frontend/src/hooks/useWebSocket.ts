@@ -19,7 +19,7 @@ export function useWebSocket(convId: string | null) {
   const [typingAgent, setTypingAgent] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
-  const reconnectTimer = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const reconnectDelay = useRef(1000);
   const chunkBuffer = useRef("");
 

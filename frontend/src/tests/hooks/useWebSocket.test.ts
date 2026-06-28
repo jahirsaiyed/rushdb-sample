@@ -18,7 +18,9 @@ class MockWebSocket {
   readyState = 0;
   sent: string[] = [];
 
-  constructor(public url: string) {
+  url: string;
+  constructor(url: string) {
+    this.url = url;
     MockWebSocket.instances.push(this);
     setTimeout(() => {
       this.readyState = 1;
