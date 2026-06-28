@@ -75,7 +75,8 @@ RETURNS_ECOMMERCE_TOOLS = [
 
 
 def _get_llm():
-    return ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0.1)
+    s = get_settings()
+    return ChatOpenAI(model=s.compass_model, api_key=s.compass_api_key, base_url=s.compass_base_url, temperature=0.1)
 
 
 def build_returns_agent(mcp_tools: list | None = None):

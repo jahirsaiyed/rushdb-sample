@@ -17,7 +17,8 @@ def run(event: ConversationEvent, memory: MemoryClient) -> None:
         return
 
     text = "\n".join(m.content for m in customer_msgs)
-    llm = ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0)
+    s = get_settings()
+    llm = ChatOpenAI(model=s.compass_model, api_key=s.compass_api_key, base_url=s.compass_base_url, temperature=0)
 
     response = llm.invoke([
         {"role": "system", "content": 'Analyze this customer\'s communication style. Return JSON with keys: tone (formal/casual/neutral), verbosity (concise/normal/detailed), vocabulary (list of notable words they use for problems). Only return the JSON object.'},

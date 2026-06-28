@@ -16,7 +16,8 @@ def run(event: ConversationEvent, memory: MemoryClient) -> None:
         return
 
     full_text = "\n".join(f"{m.role}: {m.content}" for m in event.messages)
-    llm = ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0)
+    s = get_settings()
+    llm = ChatOpenAI(model=s.compass_model, api_key=s.compass_api_key, base_url=s.compass_base_url, temperature=0)
 
     response = llm.invoke([
         {"role": "system", "content": 'If this conversation contains a useful product explanation or FAQ-worthy answer, extract it as JSON: {"product": "name", "question": "...", "answer": "..."}. If nothing FAQ-worthy, return {"skip": true}.'},

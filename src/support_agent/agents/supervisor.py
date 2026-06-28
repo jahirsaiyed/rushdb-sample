@@ -15,13 +15,15 @@ _SYSTEM_PROMPT = _PROMPT_PATH.read_text(encoding="utf-8")
 
 
 def _has_llm() -> bool:
-    return bool(get_settings().openai_api_key)
+    return bool(get_settings().compass_api_key)
 
 
 def _get_llm():
+    s = get_settings()
     return ChatOpenAI(
-        model="gpt-4o",
-        api_key=get_settings().openai_api_key,
+        model=s.compass_model,
+        api_key=s.compass_api_key,
+        base_url=s.compass_base_url,
         temperature=0.1,
     )
 
@@ -105,7 +107,7 @@ def _fallback_response(agent_name: str, state: SupervisorState) -> dict:
     return {
         "messages": [AIMessage(
             content=f"[{agent_name} agent] I received your message: \"{user_msg}\". "
-                    f"To get a full AI-powered response, set OPENAI_API_KEY in .env. "
+                    f"To get a full AI-powered response, set COMPASS_API_KEY in .env. "
                     f"The system classified your intent as '{state.get('intent', 'unknown')}' "
                     f"and would route to the {agent_name} specialist."
         )],
@@ -162,7 +164,7 @@ def synthesize_response(state: SupervisorState) -> dict:
         routed = state.get("routed_to", "support")
         return {"messages": [AIMessage(
             content=f"I've routed your request to the {routed} team. "
-                    f"To get a full AI response, please set OPENAI_API_KEY in your .env file."
+                    f"To get a full AI response, please set COMPASS_API_KEY in your .env file."
         )]}
 
     llm = _get_llm()

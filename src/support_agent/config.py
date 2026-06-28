@@ -4,7 +4,9 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    openai_api_key: str = ""
+    compass_api_key: str = ""
+    compass_base_url: str = "https://api.core42.ai/v1"
+    compass_model: str = "gpt-4o"
     rushdb_url: str = "https://api.rushdb.com"
     rushdb_api_token: str = ""
     redis_url: str = "redis://localhost:6379"

@@ -17,7 +17,8 @@ def run(event: ConversationEvent, memory: MemoryClient) -> None:
         return
 
     text = "\n---\n".join(m.content for m in customer_msgs)
-    llm = ChatOpenAI(model="gpt-4o", api_key=get_settings().openai_api_key, temperature=0)
+    s = get_settings()
+    llm = ChatOpenAI(model=s.compass_model, api_key=s.compass_api_key, base_url=s.compass_base_url, temperature=0)
 
     response = llm.invoke([
         {"role": "system", "content": 'Analyze the emotional trajectory of these customer messages. Return JSON: {"score": 0.0-1.0 (0=very negative, 1=very positive), "trend": "improving"|"stable"|"declining", "triggers": ["list of frustration triggers if any"]}'},
